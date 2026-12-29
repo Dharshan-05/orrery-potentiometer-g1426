@@ -27,9 +27,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 11 | Collision and Failure System | 21 | Done | `037606f` | `feat(collision): add circle-circle and obstacle interference detection` |
 | 11 | Collision and Failure System | 22 | Done | `d87f2a6` | `feat(failure): add machine integrity damage, overload tracking, and lose conditions` |
 | 12 | Level 1 Gameplay | 23 | Done | `958ede1` | `feat(level1): render brass pedestal, motor coils, tilting beam, and crystal` |
-| 12 | Level 1 Gameplay | 24 | Done | *(this commit)* | `feat(level1): add stage progression, calibration hold logic, and tutorial guidance` |
-| 13 | Retrograde Planetary Mechanics | 25 | Pending | — | — |
-| 13 | Retrograde Planetary Mechanics | 26 | Pending | — | — |
+| 12 | Level 1 Gameplay | 24 | Done | `841679c` | `feat(level1): add stage progression, calibration hold logic, and tutorial guidance` |
+| 13 | Retrograde Planetary Mechanics | 25 | Done | `71b1b41` | `feat(retrograde): implement rotating retrograde planetary arms and motion patterns` |
+| 13 | Retrograde Planetary Mechanics | 26 | Done | *(this commit)* | `feat(retrograde): add interference zones, warning windows, and hazard collisions` |
 | 14 | Level 2 Gameplay | 27 | Pending | — | — |
 | 14 | Level 2 Gameplay | 28 | Pending | — | — |
 | 15 | HUD and Feedback | 29 | Pending | — | — |
