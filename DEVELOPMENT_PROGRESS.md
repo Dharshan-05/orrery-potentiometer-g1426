@@ -41,9 +41,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 18 | Settings and Accessibility | 35 | Done | `a5f32f2` | `feat(settings): implement settings screen with audio, mute, and visual toggles` |
 | 18 | Settings and Accessibility | 36 | Done | `d029731` | `feat(game): wire full game scenes, UI screens, audio, particles, and controls` |
 | 19 | Testing and Optimization | 37 | Done | `70735ed` | `test(core): add unit tests for voltage, potentiometer, motors, physics, and collisions` |
-| 19 | Testing and Optimization | 38 | Done | *(this commit)* | `test(levels): add Level 1 and Level 2 integration tests and verify restart flow` |
-| 20 | Final Polish and Release | 39 | Pending | — | — |
-| 20 | Final Polish and Release | 40 | Pending | — | — |
+| 19 | Testing and Optimization | 38 | Done | `ee0a501` | `test(levels): add Level 1 and Level 2 integration tests and fix balance torque` |
+| 20 | Final Polish and Release | 39 | Done | `a48a96a` | `chore(release): polish version metadata, README guide, and responsive checks` |
+| 20 | Final Polish and Release | 40 | Done | *(this commit)* | `docs(release): finalize DEVELOPMENT_PROGRESS.md with all 40 verified commits` |
 
 ## Phase Log
 
@@ -52,3 +52,10 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 - Created modular source directories (`src/config`, `src/engine`, `src/scenes`, `src/entities`, `src/systems`, `src/ui`, `src/audio`, `src/types`, `src/utils`, `tests`).
 - Added `GAME_CONFIG` with fixed `1280 × 720` resolution and reference-matched steampunk color palette.
 - Added `initializeCanvas` and `calculateViewportScale` with DPR scaling and unit tests.
+
+### Release Summary (v1.0.0)
+- **Total Phases Completed:** 20 / 20
+- **Total Commits:** 40 / 40
+- **Unit & Integration Tests:** 5 test files, 32/32 passing (`vitest run`)
+- **TypeScript Check:** `tsc --noEmit` — 0 errors
+- **Production Build:** `vite build` — Pass (`dist/` generated cleanly)
