@@ -11,9 +11,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 03 | Visual Design System | 05 | Done | `32e21af` | `feat(ui): add global typography, palette tokens, brass frames, and button styles` |
 | 03 | Visual Design System | 06 | Done | `f8bb322` | `feat(ui): add responsive viewport layout, lighting overlays, and UI helpers` |
 | 04 | Main Menu | 07 | Done | `e582813` | `feat(menu): add main menu screen with title and play action` |
-| 04 | Main Menu | 08 | Done | *(this commit)* | `feat(menu): add how-to-play, credits, quit confirmation, and menu navigation` |
-| 05 | Level Selection | 09 | Pending | — | — |
-| 05 | Level Selection | 10 | Pending | — | — |
+| 04 | Main Menu | 08 | Done | `5355d4e` | `feat(menu): add how-to-play, credits, quit confirmation, and menu navigation` |
+| 05 | Level Selection | 09 | Done | `5e4c66f` | `feat(levels): define level metadata and two-card level select screen` |
+| 05 | Level Selection | 10 | Done | *(this commit)* | `feat(levels): add unlock progression logic, star badges, and level navigation` |
 | 06 | Orrery Environment | 11 | Pending | — | — |
 | 06 | Orrery Environment | 12 | Pending | — | — |
 | 07 | Potentiometer System | 13 | Pending | — | — |
