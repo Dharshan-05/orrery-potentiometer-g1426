@@ -23,9 +23,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 09 | Motor Simulation | 17 | Done | `2d319a2` | `feat(motors): implement independent Motor A and Motor B simulation model` |
 | 09 | Motor Simulation | 18 | Done | `04fd25f` | `feat(motors): couple dual motor torque output to central balancing system` |
 | 10 | Crystal and Beam Physics | 19 | Done | `e3cc7ed` | `feat(physics): implement tilting beam torque, angular velocity, and damping` |
-| 10 | Crystal and Beam Physics | 20 | Done | *(this commit)* | `feat(physics): implement crystal slide, stability calculation, and falling physics` |
-| 11 | Collision and Failure System | 21 | Pending | — | — |
-| 11 | Collision and Failure System | 22 | Pending | — | — |
+| 10 | Crystal and Beam Physics | 20 | Done | `8e708bb` | `feat(physics): implement crystal slide, stability calculation, and falling physics` |
+| 11 | Collision and Failure System | 21 | Done | `037606f` | `feat(collision): add circle-circle and obstacle interference detection` |
+| 11 | Collision and Failure System | 22 | Done | *(this commit)* | `feat(failure): add machine integrity damage, overload tracking, and lose conditions` |
 | 12 | Level 1 Gameplay | 23 | Pending | — | — |
 | 12 | Level 1 Gameplay | 24 | Pending | — | — |
 | 13 | Retrograde Planetary Mechanics | 25 | Pending | — | — |
