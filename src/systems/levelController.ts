@@ -1,11 +1,12 @@
 import { LEVEL_DEFINITIONS, type LevelDefinition, type LevelTargetStage } from '@/config/levelDefinitions';
 import type { LevelId } from '@/types/game';
 import { createBeamState, updateBeamPhysics, type BeamState } from '@/systems/beamPhysics';
-import { createCrystalState, updateCrystalPhysics, type CrystalState } from '@/systems/crystalPhysics';
+import { createCrystalState, getCrystalWorldPosition, updateCrystalPhysics, type CrystalState } from '@/systems/crystalPhysics';
 import { distributeVoltage, evaluateVoltageHealth, type VoltageDistribution, type VoltageHealthReport } from '@/systems/electrical';
-import { createIntegrityState, tickIntegrityState, type IntegrityState } from '@/systems/failureSystem';
+import { applyDamage, createIntegrityState, tickIntegrityState, type IntegrityState } from '@/systems/failureSystem';
 import { createDualMotorBank, updateDualMotorBank, type DualMotorBank } from '@/systems/motorSimulation';
 import { createPotentiometer, nudgePotentiometer, type PotentiometerState } from '@/systems/potentiometer';
+import { createRetrogradeArms, updateRetrogradeArms, type RetrogradeArm } from '@/systems/retrogradeHazards';
 
 export const PIVOT_X = 640;
 export const PIVOT_Y = 392;
@@ -30,6 +31,9 @@ export interface LevelSnapshot {
   integrity: IntegrityState;
   averageStability: number;
   tutorialHint: string;
+  retrogradeArms: RetrogradeArm[];
+  hazardWarning: boolean;
+  hazardCollision: boolean;
   completed: boolean;
 }
 
@@ -54,6 +58,9 @@ export class LevelController {
   public stageHoldTimer = 0;
   public timeElapsed = 0;
   public timeRemaining: number;
+  public retrogradeArms: RetrogradeArm[] = [];
+  public hazardWarning = false;
+  public hazardCollision = false;
   public completed = false;
   private stabilitySum = 0;
   private stabilitySamples = 0;
@@ -70,6 +77,9 @@ export class LevelController {
     this.crystal = createCrystalState();
     this.integrity = createIntegrityState();
     this.timeRemaining = this.definition.timeLimitSeconds;
+    if (this.definition.hasRetrogradeHazards) {
+      this.retrogradeArms = createRetrogradeArms(PIVOT_X, PIVOT_Y);
+    }
 
     const stage = this.getCurrentStage();
     this.voltage = distributeVoltage(stage.totalVoltage, 0.5);
@@ -133,9 +143,33 @@ export class LevelController {
       Math.sin(this.timeElapsed * (this.levelId === 1 ? 0.95 : 1.35)) * stage.disturbanceStrength +
       Math.cos(this.timeElapsed * 0.42) * stage.disturbanceStrength * 0.45;
 
+    // Retrograde planetary arms (Level 2) inject warning proximity tug and impact damage
+    let hazardTorque = 0;
+    this.hazardWarning = false;
+    this.hazardCollision = false;
+    if (this.retrogradeArms.length > 0) {
+      const crystalPos = getCrystalWorldPosition(this.crystal, this.beam, PIVOT_X, PIVOT_Y);
+      const hazard = updateRetrogradeArms(
+        this.retrogradeArms,
+        { x: crystalPos.x, y: crystalPos.y, radius: this.crystal.radius * 0.85 },
+        PIVOT_Y,
+        dt,
+      );
+      this.hazardWarning = hazard.anyWarning;
+      this.hazardCollision = hazard.collided;
+      hazardTorque = hazard.torqueImpulse;
+      if (hazard.damageAmount > 0) {
+        applyDamage(
+          this.integrity,
+          hazard.damageAmount,
+          'Crystal shattered by planetary interference.',
+        );
+      }
+    }
+
     // Target bias torque encourages aligning near targetPosition to hold beam flat
     const targetBalanceOffset = (effectiveP - stage.targetPosition) * 3.1;
-    const totalTorque = netMotorTorque * 0.35 + targetBalanceOffset + driftWave + externalTorque;
+    const totalTorque = netMotorTorque * 0.35 + targetBalanceOffset + driftWave + externalTorque + hazardTorque;
 
     updateBeamPhysics(this.beam, totalTorque, 0, dt);
     updateCrystalPhysics(this.crystal, this.beam, PIVOT_X, PIVOT_Y, dt);
@@ -196,6 +230,9 @@ export class LevelController {
       integrity: this.integrity,
       averageStability,
       tutorialHint: this.getTutorialHint(stage),
+      retrogradeArms: this.retrogradeArms,
+      hazardWarning: this.hazardWarning,
+      hazardCollision: this.hazardCollision,
       completed: this.completed,
     };
   }
