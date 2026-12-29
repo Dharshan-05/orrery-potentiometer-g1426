@@ -2,7 +2,7 @@ export const GAME_CONFIG = {
   id: 'G1426',
   title: 'Orrery Potentiometer',
   subtitle: 'Balance • Adjust • Stabilize',
-  version: 'v0.1.0',
+  version: 'v1.0.0',
   author: 'BLACKVERSE',
   canvas: {
     width: 1280,

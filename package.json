@@ -1,7 +1,7 @@
 {
   "name": "orrery-potentiometer-g1426",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "G1426 — Orrery Potentiometer: A hard-difficulty steampunk mechanical resource-management puzzle game.",
   "type": "module",
   "scripts": {
