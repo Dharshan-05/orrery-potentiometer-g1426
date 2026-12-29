@@ -1,0 +1,54 @@
+# DEVELOPMENT PROGRESS — G1426: ORRERY POTENTIOMETER
+
+Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
+
+| Phase | Name | Commit # | Status | Hash | Message |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| 01 | Project Foundation | 01 | Done | `3bd059b` | `chore(project): initialize Vite TypeScript and Vitest setup` |
+| 01 | Project Foundation | 02 | Done | *(this commit)* | `feat(game): add modular structure, config, canvas setup, and progress tracker` |
+| 02 | Game Engine Architecture | 03 | Pending | — | — |
+| 02 | Game Engine Architecture | 04 | Pending | — | — |
+| 03 | Visual Design System | 05 | Pending | — | — |
+| 03 | Visual Design System | 06 | Pending | — | — |
+| 04 | Main Menu | 07 | Pending | — | — |
+| 04 | Main Menu | 08 | Pending | — | — |
+| 05 | Level Selection | 09 | Pending | — | — |
+| 05 | Level Selection | 10 | Pending | — | — |
+| 06 | Orrery Environment | 11 | Pending | — | — |
+| 06 | Orrery Environment | 12 | Pending | — | — |
+| 07 | Potentiometer System | 13 | Pending | — | — |
+| 07 | Potentiometer System | 14 | Pending | — | — |
+| 08 | Electrical Resource System | 15 | Pending | — | — |
+| 08 | Electrical Resource System | 16 | Pending | — | — |
+| 09 | Motor Simulation | 17 | Pending | — | — |
+| 09 | Motor Simulation | 18 | Pending | — | — |
+| 10 | Crystal and Beam Physics | 19 | Pending | — | — |
+| 10 | Crystal and Beam Physics | 20 | Pending | — | — |
+| 11 | Collision and Failure System | 21 | Pending | — | — |
+| 11 | Collision and Failure System | 22 | Pending | — | — |
+| 12 | Level 1 Gameplay | 23 | Pending | — | — |
+| 12 | Level 1 Gameplay | 24 | Pending | — | — |
+| 13 | Retrograde Planetary Mechanics | 25 | Pending | — | — |
+| 13 | Retrograde Planetary Mechanics | 26 | Pending | — | — |
+| 14 | Level 2 Gameplay | 27 | Pending | — | — |
+| 14 | Level 2 Gameplay | 28 | Pending | — | — |
+| 15 | HUD and Feedback | 29 | Pending | — | — |
+| 15 | HUD and Feedback | 30 | Pending | — | — |
+| 16 | Audio and Visual Effects | 31 | Pending | — | — |
+| 16 | Audio and Visual Effects | 32 | Pending | — | — |
+| 17 | Pause and Game Screens | 33 | Pending | — | — |
+| 17 | Pause and Game Screens | 34 | Pending | — | — |
+| 18 | Settings and Accessibility | 35 | Pending | — | — |
+| 18 | Settings and Accessibility | 36 | Pending | — | — |
+| 19 | Testing and Optimization | 37 | Pending | — | — |
+| 19 | Testing and Optimization | 38 | Pending | — | — |
+| 20 | Final Polish and Release | 39 | Pending | — | — |
+| 20 | Final Polish and Release | 40 | Pending | — | — |
+
+## Phase Log
+
+### Phase 01 — Project Foundation
+- Initialized Vite + TypeScript + Vitest repository (`package.json`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, `.gitignore`, `index.html`).
+- Created modular source directories (`src/config`, `src/engine`, `src/scenes`, `src/entities`, `src/systems`, `src/ui`, `src/audio`, `src/types`, `src/utils`, `tests`).
+- Added `GAME_CONFIG` with fixed `1280 × 720` resolution and reference-matched steampunk color palette.
+- Added `initializeCanvas` and `calculateViewportScale` with DPR scaling and unit tests.
