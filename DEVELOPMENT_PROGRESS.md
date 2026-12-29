@@ -35,9 +35,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 15 | HUD and Feedback | 29 | Done | `3c6249f` | `feat(hud): style gameplay HUD with voltage meters, angle readout, and integrity` |
 | 15 | HUD and Feedback | 30 | Done | `203da1a` | `feat(hud): implement live gameplay HUD with interactive sliders, timer, and warnings` |
 | 16 | Audio and Visual Effects | 31 | Done | `7bcf3c4` | `feat(audio): implement Web Audio synthesizer for ambience, UI clicks, and motor hum` |
-| 16 | Audio and Visual Effects | 32 | Done | *(this commit)* | `feat(vfx): implement spark particles, electrical bursts, and ambient crystal glow` |
-| 17 | Pause and Game Screens | 33 | Pending | — | — |
-| 17 | Pause and Game Screens | 34 | Pending | — | — |
+| 16 | Audio and Visual Effects | 32 | Done | `0c5f6ce` | `feat(vfx): implement spark particles, electrical bursts, and ambient crystal glow` |
+| 17 | Pause and Game Screens | 33 | Done | `c434fa5` | `feat(screens): add pause menu with resume, restart, settings, and menu actions` |
+| 17 | Pause and Game Screens | 34 | Done | *(this commit)* | `feat(screens): add level complete victory screen and game over screen` |
 | 18 | Settings and Accessibility | 35 | Pending | — | — |
 | 18 | Settings and Accessibility | 36 | Pending | — | — |
 | 19 | Testing and Optimization | 37 | Pending | — | — |
