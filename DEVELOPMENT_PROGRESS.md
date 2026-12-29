@@ -5,9 +5,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | Phase | Name | Commit # | Status | Hash | Message |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | 01 | Project Foundation | 01 | Done | `3bd059b` | `chore(project): initialize Vite TypeScript and Vitest setup` |
-| 01 | Project Foundation | 02 | Done | *(this commit)* | `feat(game): add modular structure, config, canvas setup, and progress tracker` |
-| 02 | Game Engine Architecture | 03 | Pending | — | — |
-| 02 | Game Engine Architecture | 04 | Pending | — | — |
+| 01 | Project Foundation | 02 | Done | `a7d993e` | `feat(game): add modular structure, config, canvas setup, and progress tracker` |
+| 02 | Game Engine Architecture | 03 | Done | `160aa4e` | `feat(engine): implement game loop, delta-time clamp, and render pipeline` |
+| 02 | Game Engine Architecture | 04 | Done | *(this commit)* | `feat(engine): implement state manager, scene manager, and base entity` |
 | 03 | Visual Design System | 05 | Pending | — | — |
 | 03 | Visual Design System | 06 | Pending | — | — |
 | 04 | Main Menu | 07 | Pending | — | — |
