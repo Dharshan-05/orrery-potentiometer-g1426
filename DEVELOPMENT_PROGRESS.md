@@ -39,9 +39,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 17 | Pause and Game Screens | 33 | Done | `c434fa5` | `feat(screens): add pause menu with resume, restart, settings, and menu actions` |
 | 17 | Pause and Game Screens | 34 | Done | `e353024` | `feat(screens): add level complete victory screen and game over screen` |
 | 18 | Settings and Accessibility | 35 | Done | `a5f32f2` | `feat(settings): implement settings screen with audio, mute, and visual toggles` |
-| 18 | Settings and Accessibility | 36 | Done | *(this commit)* | `feat(game): wire full game scenes, UI screens, audio, particles, and controls` |
-| 19 | Testing and Optimization | 37 | Pending | — | — |
-| 19 | Testing and Optimization | 38 | Pending | — | — |
+| 18 | Settings and Accessibility | 36 | Done | `d029731` | `feat(game): wire full game scenes, UI screens, audio, particles, and controls` |
+| 19 | Testing and Optimization | 37 | Done | `70735ed` | `test(core): add unit tests for voltage, potentiometer, motors, physics, and collisions` |
+| 19 | Testing and Optimization | 38 | Done | *(this commit)* | `test(levels): add Level 1 and Level 2 integration tests and verify restart flow` |
 | 20 | Final Polish and Release | 39 | Pending | — | — |
 | 20 | Final Polish and Release | 40 | Pending | — | — |
 

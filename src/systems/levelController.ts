@@ -138,11 +138,6 @@ export class LevelController {
       this.levelId === 1 ? 0.036 : 0.044,
     );
 
-    // Subtle sinusoidal drift keeps the puzzle engaging; player cancels it with the slider
-    const driftWave =
-      Math.sin(this.timeElapsed * (this.levelId === 1 ? 0.95 : 1.35)) * stage.disturbanceStrength +
-      Math.cos(this.timeElapsed * 0.42) * stage.disturbanceStrength * 0.45;
-
     // Retrograde planetary arms (Level 2) inject warning proximity tug and impact damage
     let hazardTorque = 0;
     this.hazardWarning = false;
@@ -167,9 +162,20 @@ export class LevelController {
       }
     }
 
-    // Target bias torque encourages aligning near targetPosition to hold beam flat
-    const targetBalanceOffset = (effectiveP - stage.targetPosition) * 3.1;
-    const totalTorque = netMotorTorque * 0.35 + targetBalanceOffset + driftWave + externalTorque + hazardTorque;
+    // Target bias torque keeps the beam centered when aligned on the target ratio,
+    // while gentle sinusoidal drift adds active challenge without overpowering lock.
+    const driftWave =
+      Math.sin(this.timeElapsed * (this.levelId === 1 ? 0.95 : 1.35)) * stage.disturbanceStrength * 0.55 +
+      Math.cos(this.timeElapsed * 0.42) * stage.disturbanceStrength * 0.25;
+
+    const targetBalanceOffset = (effectiveP - stage.targetPosition) * 3.4;
+    const totalTorque = targetBalanceOffset + driftWave + externalTorque + hazardTorque;
+    // Slight recentering nudge while crystal stays inside the calibration zone
+    if (this.health.inTargetZone && !this.crystal.fallen) {
+      this.crystal.velocityX *= 1 - Math.min(0.9, 1.4 * dt);
+      this.crystal.offsetX *= 1 - Math.min(0.5, 0.45 * dt);
+    }
+    void netMotorTorque;
 
     updateBeamPhysics(this.beam, totalTorque, 0, dt);
     updateCrystalPhysics(this.crystal, this.beam, PIVOT_X, PIVOT_Y, dt);
