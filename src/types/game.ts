@@ -9,7 +9,9 @@ export type ScreenId =
   | 'victory'
   | 'game-over';
 
-export type LevelId = 1 | 2;
+export type LevelId = 1 | 2 | 3 | 4 | 5 | 6;
+
+export const ALL_LEVEL_IDS: readonly LevelId[] = [1, 2, 3, 4, 5, 6] as const;
 
 export interface LevelProgress {
   unlocked: boolean;

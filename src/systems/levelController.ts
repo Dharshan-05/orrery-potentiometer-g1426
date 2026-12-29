@@ -77,8 +77,13 @@ export class LevelController {
     this.crystal = createCrystalState();
     this.integrity = createIntegrityState();
     this.timeRemaining = this.definition.timeLimitSeconds;
-    if (this.definition.hasRetrogradeHazards) {
-      this.retrogradeArms = createRetrogradeArms(PIVOT_X, PIVOT_Y);
+    if (this.definition.hasRetrogradeHazards && this.definition.retrogradeArmCount > 0) {
+      this.retrogradeArms = createRetrogradeArms(
+        PIVOT_X,
+        PIVOT_Y,
+        this.definition.retrogradeArmCount,
+        this.definition.retrogradeSpeedMultiplier,
+      );
     }
 
     const stage = this.getCurrentStage();

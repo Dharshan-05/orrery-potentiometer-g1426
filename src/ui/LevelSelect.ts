@@ -1,5 +1,5 @@
 import { LEVEL_DEFINITIONS } from '@/config/levelDefinitions';
-import type { LevelId, LevelProgress } from '@/types/game';
+import { ALL_LEVEL_IDS, type LevelId, type LevelProgress } from '@/types/game';
 import { createButton, createPanel, createStars } from '@/ui/components';
 
 export interface LevelSelectCallbacks {
@@ -8,33 +8,38 @@ export interface LevelSelectCallbacks {
 }
 
 function buildMiniPreviewSvg(levelId: LevelId): string {
-  if (levelId === 1) {
-    return `
-      <svg viewBox="0 0 220 96" width="100%" height="100%" aria-hidden="true">
-        <ellipse cx="110" cy="48" rx="88" ry="26" fill="none" stroke="#c89b49" stroke-width="1.5" opacity="0.65"/>
-        <ellipse cx="110" cy="48" rx="58" ry="18" fill="none" stroke="#f4d58d" stroke-width="1.5" opacity="0.8"/>
-        <circle cx="48" cy="30" r="8" fill="#c77b38"/>
-        <circle cx="176" cy="60" r="6" fill="#6b85a8"/>
-        <rect x="44" y="64" width="132" height="5" rx="2" fill="#c89b49"/>
-        <rect x="104" y="68" width="12" height="22" fill="#7a5620"/>
-        <polygon points="110,24 122,46 110,64 98,46" fill="#38b6ff"/>
-        <polygon points="110,28 117,46 110,58 103,46" fill="#dcf7ff"/>
-      </svg>
-    `;
-  }
+  const accentColors: Record<LevelId, string> = {
+    1: '#38b6ff',
+    2: '#ff9d2e',
+    3: '#ff6b7a',
+    4: '#a78bfa',
+    5: '#ffb838',
+    6: '#3ee09e',
+  };
+  const accent = accentColors[levelId];
+  const armCount = LEVEL_DEFINITIONS[levelId].retrogradeArmCount;
+  const dual = LEVEL_DEFINITIONS[levelId].dualNetwork;
+
+  const armDots = [
+    `<circle cx="48" cy="30" r="6" fill="#d48436"/>`,
+    `<circle cx="176" cy="54" r="6" fill="#c94b4b"/>`,
+    `<circle cx="150" cy="20" r="5" fill="#ffb838"/>`,
+    `<circle cx="70" cy="22" r="5" fill="#3ee09e"/>`,
+  ]
+    .slice(0, Math.max(1, armCount))
+    .join('');
+
   return `
-    <svg viewBox="0 0 220 96" width="100%" height="100%" aria-hidden="true">
-      <ellipse cx="110" cy="48" rx="92" ry="30" fill="none" stroke="#ff9d2e" stroke-width="1.4" opacity="0.6"/>
-      <ellipse cx="110" cy="48" rx="66" ry="22" fill="none" stroke="#c89b49" stroke-width="1.4" opacity="0.75"/>
-      <ellipse cx="110" cy="48" rx="44" ry="14" fill="none" stroke="#38b6ff" stroke-width="1.2" opacity="0.65"/>
-      <circle cx="38" cy="48" r="9" fill="#d48436"/>
-      <circle cx="182" cy="40" r="7" fill="#c94b4b"/>
-      <circle cx="146" cy="24" r="4" fill="#ffd07a"/>
-      <rect x="40" y="66" width="140" height="5" rx="2" fill="#c89b49"/>
-      <rect x="26" y="42" width="10" height="36" fill="#1b65a8"/>
-      <rect x="184" y="42" width="10" height="36" fill="#b85c10"/>
-      <polygon points="110,22 121,44 110,62 99,44" fill="#38b6ff"/>
-      <polygon points="110,26 116,44 110,56 104,44" fill="#dcf7ff"/>
+    <svg viewBox="0 0 220 84" width="100%" height="100%" aria-hidden="true">
+      <ellipse cx="110" cy="44" rx="90" ry="26" fill="none" stroke="${accent}" stroke-width="1.3" opacity="0.65"/>
+      <ellipse cx="110" cy="44" rx="60" ry="18" fill="none" stroke="#c89b49" stroke-width="1.3" opacity="0.8"/>
+      ${armCount >= 3 ? `<ellipse cx="110" cy="44" rx="38" ry="12" fill="none" stroke="#38b6ff" stroke-width="1.1" opacity="0.6"/>` : ''}
+      ${armDots}
+      <rect x="42" y="60" width="136" height="4" rx="2" fill="#c89b49"/>
+      <rect x="105" y="64" width="10" height="16" fill="#7a5620"/>
+      ${dual ? `<rect x="26" y="40" width="9" height="32" fill="#1b65a8"/><rect x="185" y="40" width="9" height="32" fill="#b85c10"/>` : ''}
+      <polygon points="110,18 121,40 110,58 99,40" fill="${accent}"/>
+      <polygon points="110,23 116,40 110,51 104,40" fill="#dcf7ff"/>
     </svg>
   `;
 }
@@ -54,14 +59,13 @@ export function createLevelSelectScreen(
   const cardsWrap = document.createElement('div');
   cardsWrap.className = 'level-cards';
 
-  const levelIds: LevelId[] = [1, 2];
-  for (const id of levelIds) {
+  for (const id of ALL_LEVEL_IDS) {
     const def = LEVEL_DEFINITIONS[id];
     const prog = progress[id];
     const isUnlocked = prog.unlocked;
 
     const card = createPanel(
-      isUnlocked ? (id === 1 ? 'blue' : 'amber') : 'default',
+      isUnlocked ? (def.dualNetwork ? 'amber' : 'blue') : 'default',
       isUnlocked ? 'level-card' : 'level-card level-card--locked',
     );
 
@@ -86,10 +90,12 @@ export function createLevelSelectScreen(
     meta.textContent = `${def.difficultyLabel} • ${Math.floor(def.timeLimitSeconds / 60)}:${String(def.timeLimitSeconds % 60).padStart(2, '0')}`;
 
     const stars = createStars(prog.bestStars, 3);
+    stars.style.fontSize = '16px';
 
     const actionBtn = createButton({
       label: isUnlocked ? (prog.completed ? 'Replay' : 'Start') : 'Locked',
       variant: isUnlocked ? 'primary' : 'default',
+      size: 'small',
       disabled: !isUnlocked,
       onClick: () => callbacks.onStartLevel(id),
     });

@@ -3,6 +3,7 @@ import {
   calculateStarRating,
   formatTime,
   getLevelStatusLabel,
+  getNextLevelId,
   isLevelUnlocked,
 } from '@/systems/progression';
 import { createInitialState } from '@/engine/stateManager';
@@ -28,5 +29,9 @@ describe('progression helpers', () => {
 
     state.progress[1].completed = true;
     expect(isLevelUnlocked(2, state.progress)).toBe(true);
+    expect(isLevelUnlocked(3, state.progress)).toBe(false);
+    expect(getNextLevelId(1)).toBe(2);
+    expect(getNextLevelId(5)).toBe(6);
+    expect(getNextLevelId(6)).toBeNull();
   });
 });

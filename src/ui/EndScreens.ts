@@ -1,4 +1,5 @@
-import { formatTime } from '@/systems/progression';
+import { LEVEL_DEFINITIONS } from '@/config/levelDefinitions';
+import { formatTime, getNextLevelId } from '@/systems/progression';
 import type { RunSummary } from '@/types/game';
 import { createButton, createPanel, createStars } from '@/ui/components';
 
@@ -28,13 +29,15 @@ export function createVictoryScreen(
   sub.style.color = '#f5e4be';
   sub.textContent = 'Well Done, Engineer!';
 
+  const nextLevelId = getNextLevelId(summary.levelId);
+  const currentDef = LEVEL_DEFINITIONS[summary.levelId];
+
   const desc = document.createElement('p');
   desc.style.fontSize = '14px';
   desc.style.color = 'var(--text-secondary)';
-  desc.textContent =
-    summary.levelId === 1
-      ? 'You balanced The Alignment Chamber! Level 2 is now unlocked.'
-      : 'You mastered The Retrograde Observatory! Both chambers are calibrated.';
+  desc.textContent = nextLevelId
+    ? `You balanced ${currentDef.name}! Level ${nextLevelId} is now unlocked.`
+    : 'You mastered The Grand Orrery Core! All 6 chambers are calibrated.';
 
   const stars = createStars(summary.stars, 3);
   stars.style.justifyContent = 'center';
@@ -49,8 +52,8 @@ export function createVictoryScreen(
 
   const actions = document.createElement('div');
   actions.className = 'modal-card__actions';
-  if (summary.levelId === 1) {
-    actions.append(createButton({ label: 'Next Level', variant: 'primary', onClick: callbacks.onNextLevel }));
+  if (nextLevelId) {
+    actions.append(createButton({ label: `Level ${nextLevelId} →`, variant: 'primary', onClick: callbacks.onNextLevel }));
   } else {
     actions.append(createButton({ label: 'Replay', variant: 'primary', onClick: callbacks.onReplay }));
   }

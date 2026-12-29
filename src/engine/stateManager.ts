@@ -1,4 +1,4 @@
-import type { GameState, LevelId, RunSummary, ScreenId, SettingsState, StateListener } from '@/types/game';
+import { ALL_LEVEL_IDS, type GameState, type LevelId, type LevelProgress, type RunSummary, type ScreenId, type SettingsState, type StateListener } from '@/types/game';
 
 const STORAGE_KEY_SETTINGS = 'g1426_orrery_settings_v1';
 const STORAGE_KEY_PROGRESS = 'g1426_orrery_progress_v1';
@@ -22,15 +22,23 @@ export const DEFAULT_SETTINGS: SettingsState = {
   },
 };
 
+function createDefaultProgress(): Record<LevelId, LevelProgress> {
+  return {
+    1: { unlocked: true, completed: false, bestStars: 0, bestTimeSeconds: null },
+    2: { unlocked: false, completed: false, bestStars: 0, bestTimeSeconds: null },
+    3: { unlocked: false, completed: false, bestStars: 0, bestTimeSeconds: null },
+    4: { unlocked: false, completed: false, bestStars: 0, bestTimeSeconds: null },
+    5: { unlocked: false, completed: false, bestStars: 0, bestTimeSeconds: null },
+    6: { unlocked: false, completed: false, bestStars: 0, bestTimeSeconds: null },
+  };
+}
+
 export function createInitialState(): GameState {
   return {
     screen: 'menu',
     previousScreen: null,
     currentLevel: 1,
-    progress: {
-      1: { unlocked: true, completed: false, bestStars: 0, bestTimeSeconds: null },
-      2: { unlocked: false, completed: false, bestStars: 0, bestTimeSeconds: null },
-    },
+    progress: createDefaultProgress(),
     settings: {
       ...DEFAULT_SETTINGS,
       keyBindings: { ...DEFAULT_SETTINGS.keyBindings },
@@ -130,9 +138,10 @@ export class StateManager {
       },
     };
 
-    if (summary.levelId === 1) {
-      nextProgress[2] = {
-        ...nextProgress[2],
+    const nextId = (summary.levelId + 1) as LevelId;
+    if (ALL_LEVEL_IDS.includes(nextId)) {
+      nextProgress[nextId] = {
+        ...nextProgress[nextId],
         unlocked: true,
       };
     }
@@ -182,12 +191,13 @@ export class StateManager {
   }
 
   public unlockAllLevels(): void {
+    const nextProgress = createDefaultProgress();
+    for (const id of ALL_LEVEL_IDS) {
+      nextProgress[id] = { ...this.state.progress[id], unlocked: true };
+    }
     this.state = {
       ...this.state,
-      progress: {
-        1: { ...this.state.progress[1], unlocked: true },
-        2: { ...this.state.progress[2], unlocked: true },
-      },
+      progress: nextProgress,
     };
     safeWriteStorage(STORAGE_KEY_PROGRESS, this.state.progress);
     this.emit();
@@ -209,14 +219,21 @@ export class StateManager {
       };
     }
 
-    const savedProgress = safeReadStorage<GameState['progress']>(STORAGE_KEY_PROGRESS);
-    if (savedProgress && savedProgress[1] && savedProgress[2]) {
+    const savedProgress = safeReadStorage<Partial<Record<LevelId, LevelProgress>>>(STORAGE_KEY_PROGRESS);
+    if (savedProgress) {
+      const merged = createDefaultProgress();
+      for (const id of ALL_LEVEL_IDS) {
+        if (savedProgress[id]) {
+          merged[id] = {
+            ...merged[id],
+            ...savedProgress[id],
+          };
+        }
+      }
+      merged[1].unlocked = true;
       this.state = {
         ...this.state,
-        progress: {
-          1: { ...savedProgress[1], unlocked: true },
-          2: { ...savedProgress[2] },
-        },
+        progress: merged,
       };
     }
   }

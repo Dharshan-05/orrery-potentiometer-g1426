@@ -1,4 +1,4 @@
-import type { LevelId, LevelProgress } from '@/types/game';
+import { ALL_LEVEL_IDS, type LevelId, type LevelProgress } from '@/types/game';
 
 export function formatTime(seconds: number): string {
   const clamped = Math.max(0, Math.floor(seconds));
@@ -27,7 +27,14 @@ export function isLevelUnlocked(
   progress: Record<LevelId, LevelProgress>,
 ): boolean {
   if (levelId === 1) return true;
-  return progress[2].unlocked || progress[1].completed;
+  const prevId = (levelId - 1) as LevelId;
+  return Boolean(progress[levelId]?.unlocked || progress[prevId]?.completed);
+}
+
+export function getNextLevelId(levelId: LevelId): LevelId | null {
+  const idx = ALL_LEVEL_IDS.indexOf(levelId);
+  if (idx === -1 || idx >= ALL_LEVEL_IDS.length - 1) return null;
+  return ALL_LEVEL_IDS[idx + 1];
 }
 
 export function getLevelStatusLabel(
@@ -36,7 +43,7 @@ export function getLevelStatusLabel(
 ): string {
   const p = progress[levelId];
   if (!isLevelUnlocked(levelId, progress)) {
-    return 'Complete Level 1 to unlock';
+    return `Complete Level ${levelId - 1} to unlock`;
   }
   if (p.completed && p.bestTimeSeconds !== null) {
     return `Cleared • Best ${formatTime(p.bestTimeSeconds)}`;

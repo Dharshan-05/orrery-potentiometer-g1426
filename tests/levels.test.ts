@@ -47,4 +47,22 @@ describe('LevelController integration', () => {
     setPotentiometerPosition(ctrl.potB!, 0.3);
     expect(ctrl.getEffectivePosition()).toBeCloseTo(0.5);
   });
+
+  it('scales retrograde arms and stages across Levels 3 through 6', () => {
+    const l3 = new LevelController(3);
+    expect(l3.definition.dualNetwork).toBe(false);
+    expect(l3.retrogradeArms.length).toBe(1);
+
+    const l4 = new LevelController(4);
+    expect(l4.definition.dualNetwork).toBe(true);
+    expect(l4.retrogradeArms.length).toBe(3);
+
+    const l5 = new LevelController(5);
+    expect(l5.retrogradeArms.length).toBe(3);
+    expect(l5.definition.retrogradeSpeedMultiplier).toBeGreaterThan(l4.definition.retrogradeSpeedMultiplier);
+
+    const l6 = new LevelController(6);
+    expect(l6.retrogradeArms.length).toBe(4);
+    expect(l6.definition.stages.length).toBe(4);
+  });
 });

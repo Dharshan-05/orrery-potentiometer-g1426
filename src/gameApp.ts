@@ -12,7 +12,7 @@ import { renderRetrogradeArms } from '@/entities/RetrogradeArmRenderer';
 import { getCrystalWorldPosition } from '@/systems/crystalPhysics';
 import { LevelController, PIVOT_X, PIVOT_Y } from '@/systems/levelController';
 import { setPotentiometerPosition } from '@/systems/potentiometer';
-import { calculateStarRating } from '@/systems/progression';
+import { calculateStarRating, getNextLevelId } from '@/systems/progression';
 import type { GameState, LevelId } from '@/types/game';
 import { createGameOverScreen, createVictoryScreen } from '@/ui/EndScreens';
 import { createGameplayHud, type GameplayHudHandle } from '@/ui/GameplayHud';
@@ -409,7 +409,10 @@ export class OrreryGameApp {
         };
         this.overlay.appendChild(
           createVictoryScreen(summary, {
-            onNextLevel: () => this.startLevel(2),
+            onNextLevel: () => {
+              const next = getNextLevelId(summary.levelId);
+              this.startLevel(next ?? summary.levelId);
+            },
             onReplay: () => this.startLevel(summary.levelId),
             onMainMenu: () => {
               this.audio.playClick();

@@ -14,8 +14,13 @@ export interface RetrogradeArm {
   bobY: number;
 }
 
-export function createRetrogradeArms(pivotX: number, pivotY: number): RetrogradeArm[] {
-  return [
+export function createRetrogradeArms(
+  pivotX: number,
+  pivotY: number,
+  count: number = 2,
+  speedMultiplier: number = 1,
+): RetrogradeArm[] {
+  const templates: RetrogradeArm[] = [
     {
       id: 'arm-inner',
       pivotX,
@@ -23,7 +28,7 @@ export function createRetrogradeArms(pivotX: number, pivotY: number): Retrograde
       radius: 20,
       armLength: 195,
       angle: -0.6,
-      speed: 0.72,
+      speed: 0.72 * speedMultiplier,
       warning: false,
       active: true,
       bobX: pivotX,
@@ -36,13 +41,40 @@ export function createRetrogradeArms(pivotX: number, pivotY: number): Retrograde
       radius: 24,
       armLength: 265,
       angle: Math.PI + 0.4,
-      speed: -0.54,
+      speed: -0.54 * speedMultiplier,
+      warning: false,
+      active: true,
+      bobX: pivotX,
+      bobY: pivotY,
+    },
+    {
+      id: 'arm-mid',
+      pivotX,
+      pivotY: pivotY - 110,
+      radius: 16,
+      armLength: 150,
+      angle: 1.15,
+      speed: -0.92 * speedMultiplier,
+      warning: false,
+      active: true,
+      bobX: pivotX,
+      bobY: pivotY,
+    },
+    {
+      id: 'arm-eclipse',
+      pivotX,
+      pivotY: pivotY - 142,
+      radius: 22,
+      armLength: 315,
+      angle: -2.2,
+      speed: 0.48 * speedMultiplier,
       warning: false,
       active: true,
       bobX: pivotX,
       bobY: pivotY,
     },
   ];
+  return templates.slice(0, Math.max(0, Math.min(templates.length, count)));
 }
 
 export interface HazardTickResult {
