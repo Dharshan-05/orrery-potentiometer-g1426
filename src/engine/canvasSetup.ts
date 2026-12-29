@@ -55,16 +55,16 @@ export function initializeCanvas(canvasId: string = 'game-canvas'): CanvasHandle
   const logicalHeight = GAME_CONFIG.canvas.height;
 
   const resize = (): ViewportScale => {
-    const parent = canvas.parentElement;
-    const containerW = parent?.clientWidth || window.innerWidth;
-    const containerH = parent?.clientHeight || window.innerHeight;
+    const containerW = window.innerWidth;
+    const containerH = window.innerHeight;
     const viewport = calculateViewportScale(containerW, containerH, logicalWidth, logicalHeight);
     const dpr = Math.min(window.devicePixelRatio || 1, GAME_CONFIG.canvas.maxDpr);
 
     canvas.width = Math.round(logicalWidth * dpr);
     canvas.height = Math.round(logicalHeight * dpr);
-    canvas.style.width = `${viewport.width}px`;
-    canvas.style.height = `${viewport.height}px`;
+    // Fill the entire viewport edge-to-edge for true full-screen play
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return viewport;

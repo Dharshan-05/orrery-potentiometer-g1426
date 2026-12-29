@@ -19,28 +19,33 @@ body {
 }
 
 #app {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
 }
 
 #game-shell {
   position: relative;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--brass-dark);
-  border-radius: 6px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 40px rgba(32, 60, 120, 0.22);
+  border: none;
+  border-radius: 0;
   overflow: hidden;
   background: var(--bg-obsidian);
 }
 
 #game-canvas {
   display: block;
+  width: 100vw;
+  height: 100vh;
   background-color: var(--bg-obsidian);
 }
 

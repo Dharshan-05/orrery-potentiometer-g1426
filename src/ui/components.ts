@@ -28,7 +28,11 @@ export function createPanel(
   const panel = document.createElement('div');
   panel.className = 'orrery-panel';
   if (variant !== 'default') panel.classList.add(`orrery-panel--${variant}`);
-  if (extraClass) panel.classList.add(extraClass);
+  if (extraClass) {
+    for (const cls of extraClass.trim().split(/\s+/)) {
+      if (cls) panel.classList.add(cls);
+    }
+  }
   return panel;
 }
 
