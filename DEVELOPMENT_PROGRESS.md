@@ -37,9 +37,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 16 | Audio and Visual Effects | 31 | Done | `7bcf3c4` | `feat(audio): implement Web Audio synthesizer for ambience, UI clicks, and motor hum` |
 | 16 | Audio and Visual Effects | 32 | Done | `0c5f6ce` | `feat(vfx): implement spark particles, electrical bursts, and ambient crystal glow` |
 | 17 | Pause and Game Screens | 33 | Done | `c434fa5` | `feat(screens): add pause menu with resume, restart, settings, and menu actions` |
-| 17 | Pause and Game Screens | 34 | Done | *(this commit)* | `feat(screens): add level complete victory screen and game over screen` |
-| 18 | Settings and Accessibility | 35 | Pending | — | — |
-| 18 | Settings and Accessibility | 36 | Pending | — | — |
+| 17 | Pause and Game Screens | 34 | Done | `e353024` | `feat(screens): add level complete victory screen and game over screen` |
+| 18 | Settings and Accessibility | 35 | Done | `a5f32f2` | `feat(settings): implement settings screen with audio, mute, and visual toggles` |
+| 18 | Settings and Accessibility | 36 | Done | *(this commit)* | `feat(game): wire full game scenes, UI screens, audio, particles, and controls` |
 | 19 | Testing and Optimization | 37 | Pending | — | — |
 | 19 | Testing and Optimization | 38 | Pending | — | — |
 | 20 | Final Polish and Release | 39 | Pending | — | — |
