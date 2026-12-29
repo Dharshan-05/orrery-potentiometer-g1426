@@ -17,9 +17,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 06 | Orrery Environment | 11 | Done | `2448ba0` | `feat(environment): draw observatory chamber, brass arches, and planetary rings` |
 | 06 | Orrery Environment | 12 | Done | `aa1d6d6` | `feat(environment): animate rotating gears, orbiting planets, and atmospheric motes` |
 | 07 | Potentiometer System | 13 | Done | `054c0b3` | `feat(potentiometer): implement epicycle-arm potentiometer model and renderer` |
-| 07 | Potentiometer System | 14 | Done | *(this commit)* | `feat(potentiometer): implement keyboard, mouse dragging, and precise clamping` |
-| 08 | Electrical Resource System | 15 | Pending | — | — |
-| 08 | Electrical Resource System | 16 | Pending | — | — |
+| 07 | Potentiometer System | 14 | Done | `856f7ff` | `feat(potentiometer): implement keyboard, mouse dragging, and precise clamping` |
+| 08 | Electrical Resource System | 15 | Done | `bf1eb35` | `feat(electrical): implement voltage distribution between Motor A and Motor B` |
+| 08 | Electrical Resource System | 16 | Done | *(this commit)* | `feat(electrical): add target validation, motor power response, and overload detection` |
 | 09 | Motor Simulation | 17 | Pending | — | — |
 | 09 | Motor Simulation | 18 | Pending | — | — |
 | 10 | Crystal and Beam Physics | 19 | Pending | — | — |
