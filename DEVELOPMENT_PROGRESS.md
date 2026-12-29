@@ -31,9 +31,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 13 | Retrograde Planetary Mechanics | 25 | Done | `71b1b41` | `feat(retrograde): implement rotating retrograde planetary arms and motion patterns` |
 | 13 | Retrograde Planetary Mechanics | 26 | Done | `ccb046e` | `feat(retrograde): add interference zones, warning windows, and hazard collisions` |
 | 14 | Level 2 Gameplay | 27 | Done | `46f487a` | `feat(level2): integrate dual potentiometer network with retrograde observatory` |
-| 14 | Level 2 Gameplay | 28 | Done | *(this commit)* | `feat(level2): add independent split-lane voltage management and tighter timing` |
-| 15 | HUD and Feedback | 29 | Pending | — | — |
-| 15 | HUD and Feedback | 30 | Pending | — | — |
+| 14 | Level 2 Gameplay | 28 | Done | `674bf3d` | `feat(level2): add independent split-lane voltage management and tighter timing` |
+| 15 | HUD and Feedback | 29 | Done | `3c6249f` | `feat(hud): style gameplay HUD with voltage meters, angle readout, and integrity` |
+| 15 | HUD and Feedback | 30 | Done | *(this commit)* | `feat(hud): implement live gameplay HUD with interactive sliders, timer, and warnings` |
 | 16 | Audio and Visual Effects | 31 | Pending | — | — |
 | 16 | Audio and Visual Effects | 32 | Pending | — | — |
 | 17 | Pause and Game Screens | 33 | Pending | — | — |
