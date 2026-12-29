@@ -1,0 +1,311 @@
+:root {
+  /* Core Observatory Palette */
+  --bg-void: #050811;
+  --bg-obsidian: #090d1a;
+  --bg-indigo: #111932;
+  --bg-panel: rgba(11, 16, 30, 0.88);
+  --bg-panel-solid: #0c1222;
+  --bg-inset: rgba(5, 8, 17, 0.82);
+
+  /* Brass, Copper & Antique Gold */
+  --brass-light: #f4d58d;
+  --brass-mid: #c89b49;
+  --brass-dark: #7a5620;
+  --brass-edge: #3d2a10;
+  --copper: #9c5a2c;
+
+  /* Energy & Crystal */
+  --crystal-core: #dcf7ff;
+  --crystal-glow: #38b6ff;
+  --crystal-deep: #0e4c92;
+  --energy-blue: #2ea8ff;
+  --energy-blue-dim: rgba(46, 168, 255, 0.22);
+  --energy-amber: #ff9d2e;
+  --energy-amber-bright: #ffd07a;
+  --energy-amber-dim: rgba(255, 157, 46, 0.22);
+
+  /* Status */
+  --status-stable: #3ee09e;
+  --status-warning: #ffb838;
+  --status-danger: #ff4757;
+
+  /* Typography */
+  --text-primary: #f5e4be;
+  --text-secondary: #b9a682;
+  --text-muted: #7f7460;
+  --font-display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Georgia', serif;
+  --font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(244, 213, 137, 0.25);
+  --shadow-blue-glow: 0 0 18px rgba(56, 182, 255, 0.52), inset 0 0 14px rgba(56, 182, 255, 0.22);
+  --shadow-amber-glow: 0 0 18px rgba(255, 157, 46, 0.45), inset 0 0 14px rgba(255, 157, 46, 0.2);
+}
+
+/* Ornate Brass Panel */
+.orrery-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 23, 42, 0.92) 0%, rgba(7, 10, 20, 0.95) 100%);
+  border: 2px solid var(--brass-mid);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  color: var(--text-primary);
+  backdrop-filter: blur(6px);
+}
+
+.orrery-panel::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(244, 213, 137, 0.22);
+  border-radius: calc(var(--radius-md) - 3px);
+  pointer-events: none;
+}
+
+.orrery-panel--blue {
+  border-color: var(--crystal-glow);
+  box-shadow: var(--shadow-panel), var(--shadow-blue-glow);
+}
+
+.orrery-panel--amber {
+  border-color: var(--energy-amber);
+  box-shadow: var(--shadow-panel), var(--shadow-amber-glow);
+}
+
+.orrery-panel--danger {
+  border-color: var(--status-danger);
+  box-shadow: var(--shadow-panel), 0 0 24px rgba(255, 71, 87, 0.45);
+}
+
+/* Typography Helpers */
+.orrery-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff0c2 0%, #e5b85c 52%, #a87426 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
+}
+
+.orrery-subtitle {
+  font-family: var(--font-display);
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.orrery-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.orrery-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Steampunk Metallic Buttons */
+.orrery-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: linear-gradient(180deg, #27221b 0%, #12151f 100%);
+  border: 2px solid var(--brass-mid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 213, 137, 0.28);
+}
+
+.orrery-btn:hover:not(:disabled) {
+  border-color: var(--brass-light);
+  background: linear-gradient(180deg, #352b1d 0%, #181d2c 100%);
+  box-shadow: 0 0 14px rgba(244, 213, 137, 0.3), 0 6px 18px rgba(0, 0, 0, 0.75);
+  transform: translateY(-1px);
+}
+
+.orrery-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.orrery-btn:focus-visible {
+  outline: 2px solid var(--crystal-glow);
+  outline-offset: 2px;
+}
+
+.orrery-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--brass-dark);
+}
+
+.orrery-btn--primary {
+  background: linear-gradient(180deg, #1b65a8 0%, #0d2b57 100%);
+  border-color: #6ad0ff;
+  color: #f0faff;
+  box-shadow: 0 0 18px rgba(56, 182, 255, 0.48), inset 0 1px 0 rgba(220, 247, 255, 0.55);
+}
+
+.orrery-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2580cc 0%, #123c78 100%);
+  border-color: #b4e9ff;
+  box-shadow: 0 0 26px rgba(56, 182, 255, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.orrery-btn--danger {
+  background: linear-gradient(180deg, #7d1d2a 0%, #3d0c14 100%);
+  border-color: #ff6b7a;
+  color: #ffecef;
+  box-shadow: 0 0 16px rgba(255, 71, 87, 0.4);
+}
+
+.orrery-btn--danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #9d2434 0%, #52101c 100%);
+  border-color: #ff99a4;
+}
+
+.orrery-btn--small {
+  padding: 6px 14px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+/* Status Badge */
+.orrery-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+.orrery-badge--stable {
+  color: var(--status-stable);
+  background: rgba(62, 224, 158, 0.14);
+}
+
+.orrery-badge--warning {
+  color: var(--status-warning);
+  background: rgba(255, 184, 56, 0.15);
+}
+
+.orrery-badge--danger {
+  color: var(--status-danger);
+  background: rgba(255, 71, 87, 0.16);
+}
+
+/* Progress / Voltage Meters */
+.orrery-meter {
+  width: 100%;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--bg-inset);
+  border: 1px solid var(--brass-dark);
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.orrery-meter__fill {
+  height: 100%;
+  transition: width 80ms linear, background-color 150ms ease;
+}
+
+.orrery-meter__fill--blue {
+  background: linear-gradient(90deg, #1363b3 0%, #38b6ff 65%, #a3e4ff 100%);
+  box-shadow: 0 0 10px rgba(56, 182, 255, 0.6);
+}
+
+.orrery-meter__fill--amber {
+  background: linear-gradient(90deg, #b85c10 0%, #ff9d2e 70%, #ffd480 100%);
+  box-shadow: 0 0 10px rgba(255, 157, 46, 0.55);
+}
+
+.orrery-meter__fill--green {
+  background: linear-gradient(90deg, #1e9a67 0%, #3ee09e 100%);
+  box-shadow: 0 0 10px rgba(62, 224, 158, 0.45);
+}
+
+.orrery-meter__fill--danger {
+  background: linear-gradient(90deg, #a81c2e 0%, #ff4757 100%);
+  box-shadow: 0 0 10px rgba(255, 71, 87, 0.55);
+}
+
+/* Range inputs for Settings */
+.orrery-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-inset);
+  border: 1px solid var(--brass-dark);
+  outline: none;
+}
+
+.orrery-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d8f6ff 0%, #38b6ff 45%, #0e4c92 100%);
+  border: 2px solid var(--brass-light);
+  box-shadow: 0 0 12px rgba(56, 182, 255, 0.7);
+  cursor: pointer;
+}
+
+.orrery-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d8f6ff 0%, #38b6ff 45%, #0e4c92 100%);
+  border: 2px solid var(--brass-light);
+  box-shadow: 0 0 12px rgba(56, 182, 255, 0.7);
+  cursor: pointer;
+}
+
+/* Star Ratings */
+.orrery-stars {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.orrery-star {
+  color: #3c3a35;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.orrery-star--filled {
+  color: #ffcf56;
+  text-shadow: 0 0 12px rgba(255, 207, 86, 0.7), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
