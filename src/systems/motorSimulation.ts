@@ -40,3 +40,42 @@ export function updateMotor(
     motor.heat = Math.max(0, motor.heat - 0.22 * dt);
   }
 }
+
+export interface DualMotorBank {
+  motorA: MotorState;
+  motorB: MotorState;
+  netTorque: number;
+}
+
+export function createDualMotorBank(): DualMotorBank {
+  return {
+    motorA: createMotor('A'),
+    motorB: createMotor('B'),
+    netTorque: 0,
+  };
+}
+
+/**
+ * Computes opposing torque on the central balance beam.
+ * When Motor A > Motor B, beam receives counter-clockwise (negative) torque.
+ */
+export function computeNetMotorTorque(
+  motorAOutput: number,
+  motorBOutput: number,
+  gain: number = 0.042,
+): number {
+  return (motorBOutput - motorAOutput) * gain;
+}
+
+export function updateDualMotorBank(
+  bank: DualMotorBank,
+  motorAVoltage: number,
+  motorBVoltage: number,
+  dt: number,
+  gain: number = 0.042,
+): number {
+  updateMotor(bank.motorA, motorAVoltage, dt);
+  updateMotor(bank.motorB, motorBVoltage, dt);
+  bank.netTorque = computeNetMotorTorque(bank.motorA.currentOutput, bank.motorB.currentOutput, gain);
+  return bank.netTorque;
+}

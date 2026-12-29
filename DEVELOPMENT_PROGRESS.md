@@ -19,9 +19,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 07 | Potentiometer System | 13 | Done | `054c0b3` | `feat(potentiometer): implement epicycle-arm potentiometer model and renderer` |
 | 07 | Potentiometer System | 14 | Done | `856f7ff` | `feat(potentiometer): implement keyboard, mouse dragging, and precise clamping` |
 | 08 | Electrical Resource System | 15 | Done | `bf1eb35` | `feat(electrical): implement voltage distribution between Motor A and Motor B` |
-| 08 | Electrical Resource System | 16 | Done | *(this commit)* | `feat(electrical): add target validation, motor power response, and overload detection` |
-| 09 | Motor Simulation | 17 | Pending | — | — |
-| 09 | Motor Simulation | 18 | Pending | — | — |
+| 08 | Electrical Resource System | 16 | Done | `9031a4b` | `feat(electrical): add target validation, motor power response, and overload detection` |
+| 09 | Motor Simulation | 17 | Done | `2d319a2` | `feat(motors): implement independent Motor A and Motor B simulation model` |
+| 09 | Motor Simulation | 18 | Done | *(this commit)* | `feat(motors): couple dual motor torque output to central balancing system` |
 | 10 | Crystal and Beam Physics | 19 | Pending | — | — |
 | 10 | Crystal and Beam Physics | 20 | Pending | — | — |
 | 11 | Collision and Failure System | 21 | Pending | — | — |
