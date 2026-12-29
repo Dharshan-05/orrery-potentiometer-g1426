@@ -1,0 +1,139 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #10172b 0%, #050811 72%);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+#game-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brass-dark);
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 40px rgba(32, 60, 120, 0.22);
+  overflow: hidden;
+  background: var(--bg-obsidian);
+}
+
+#game-canvas {
+  display: block;
+  background-color: var(--bg-obsidian);
+}
+
+/* Full-bleed UI layer synced with the scaled canvas */
+#ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.ui-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.ui-screen--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-screen--backdrop {
+  background: rgba(4, 6, 14, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.ui-screen--danger-tint {
+  background: radial-gradient(circle at 50% 45%, rgba(120, 18, 30, 0.38) 0%, rgba(12, 4, 8, 0.85) 75%);
+}
+
+/* Atmospheric corner rivets & subtle ambient light */
+.ambient-lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 35% 28% at 50% 22%, rgba(56, 182, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 24% at 15% 65%, rgba(46, 168, 255, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 24% at 85% 65%, rgba(255, 157, 46, 0.08) 0%, transparent 70%);
+  z-index: 5;
+}
+
+.footer-tag {
+  position: absolute;
+  bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.footer-tag--left {
+  left: 20px;
+}
+
+.footer-tag--right {
+  right: 20px;
+}
+
+/* Accessibility modifiers */
+body.high-contrast {
+  --text-primary: #ffffff;
+  --text-secondary: #f2e2b8;
+  --brass-mid: #f6cf78;
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes orreryPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(56, 182, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(56, 182, 255, 0.78);
+  }
+}
+
+.pulse-glow {
+  animation: orreryPulse 2.6s ease-in-out infinite;
+}

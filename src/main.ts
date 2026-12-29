@@ -1,4 +1,5 @@
-import './styles/main.css';
+import './styles/design-system.css';
+import './styles/layout.css';
 import { GAME_CONFIG } from '@/config/gameConfig';
 import { initializeCanvas } from '@/engine/canvasSetup';
 
