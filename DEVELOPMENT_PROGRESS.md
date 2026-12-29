@@ -21,9 +21,9 @@ Tracks all **20 Phases × 2 Commits = 40 Meaningful Commits**.
 | 08 | Electrical Resource System | 15 | Done | `bf1eb35` | `feat(electrical): implement voltage distribution between Motor A and Motor B` |
 | 08 | Electrical Resource System | 16 | Done | `9031a4b` | `feat(electrical): add target validation, motor power response, and overload detection` |
 | 09 | Motor Simulation | 17 | Done | `2d319a2` | `feat(motors): implement independent Motor A and Motor B simulation model` |
-| 09 | Motor Simulation | 18 | Done | *(this commit)* | `feat(motors): couple dual motor torque output to central balancing system` |
-| 10 | Crystal and Beam Physics | 19 | Pending | — | — |
-| 10 | Crystal and Beam Physics | 20 | Pending | — | — |
+| 09 | Motor Simulation | 18 | Done | `04fd25f` | `feat(motors): couple dual motor torque output to central balancing system` |
+| 10 | Crystal and Beam Physics | 19 | Done | `e3cc7ed` | `feat(physics): implement tilting beam torque, angular velocity, and damping` |
+| 10 | Crystal and Beam Physics | 20 | Done | *(this commit)* | `feat(physics): implement crystal slide, stability calculation, and falling physics` |
 | 11 | Collision and Failure System | 21 | Pending | — | — |
 | 11 | Collision and Failure System | 22 | Pending | — | — |
 | 12 | Level 1 Gameplay | 23 | Pending | — | — |
